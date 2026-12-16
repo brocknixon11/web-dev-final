@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Snow Central</title>
+<link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+<div class="menubar" role="presentation">
+  <span class="logo" aria-hidden="true">&#10052;</span>
+  <span>File</span><span>Edit</span><span class="opt">View</span><span class="opt">Go</span><span class="opt">Favorites</span><span class="opt">Window</span><span>Help</span>
+  <span class="sp"></span><span class="clock" id="clock"></span>
+</div>
+
+<div class="wrap">
+<div class="window" id="top">
+  <div class="title"><span class="box"></span><span class="name">utahsnow.central: Inches from the Wasatch</span><span class="box"></span><span class="box"></span></div>
+
+  <div class="toolbar">
+    <span class="tb off" aria-hidden="true"><i>&#9664;</i>Back</span>
+    <span class="tb off opt" aria-hidden="true"><i>&#9654;</i>Forward</span>
+    <a class="tb opt" href="#top"><i>&#10005;</i>Stop</a>
+    <button class="tb" id="tbRefresh" type="button"><i>&#8635;</i>Refresh</button>
+    <a class="tb" href="#top"><i>&#8962;</i>Home</a>
+    <a class="tb" href="#board"><i>&#9776;</i>Report</a>
+    <a class="tb" href="#stake"><i>&#9636;</i>Charts</a>
+    <a class="tb" href="#avy"><i>&#9888;</i>Avy</a>
+    <a class="tb" href="#cams"><i>&#9673;</i>Cams</a>
+    <a class="tb opt" href="https://www.skiutah.com/snowreport" target="_blank" rel="noopener"><i>&#9998;</i>Ski Utah</a>
+    <div class="throb" id="throb" aria-hidden="true"><span>&#10052;</span></div>
+  </div>
+  <div class="addr"><label for="addrF">Address:</label><div class="field" id="addrF">http://utahsnow.central/today.html</div></div>
+  <nav class="links" aria-label="Links bar">
+    <a href="https://utahavalanchecenter.org" target="_blank" rel="noopener">Utah Avalanche Center</a>
+    <a href="https://www.alta.com/weather" target="_blank" rel="noopener">Alta</a>
+    <a href="https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/" target="_blank" rel="noopener">Snowbird</a>
+    <a href="https://www.snowbasin.com/the-mountain/mountain-report/" target="_blank" rel="noopener">Snowbasin</a>
+    <a href="https://www.skithebeav.com/mountain/conditions/" target="_blank" rel="noopener">The Beav</a>
+    <a href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" target="_blank" rel="noopener">Park City</a>
+    <a href="https://opensnow.com/dailysnow/utah" target="_blank" rel="noopener">OpenSnow</a>
+    <a href="https://www.udottraffic.utah.gov" target="_blank" rel="noopener">UDOT Roads</a>
+  </nav>
+
+  <div class="frame">
+    <nav class="sidetabs" aria-label="Sections">
+      <a href="#reports">Reports</a><a href="#news">Snow News</a><a href="#stake">Charts</a><a href="#outlook">7-Day</a><a href="#report-card">Avalanche</a><a href="#cams">Webcams</a>
+    </nav>
+
+    <main class="page" style="position:relative">
+      <div class="tip" id="tip" role="tooltip"></div>
+      <div id="panel-intro">
+        <img src="images/flake.svg" alt="Snowflake">
+        <h1>utahsnow.central: <em>Inches from the Wasatch</em></h1>
+        <p class="tag">Basic HTML snow report for vintage skiers. Built by Brock. Alta, Snowbird, Park City, Snowbasin, The Beav &amp; the UAC on one page.</p>
+      </div>
+
+      <div id="panel-list">
+        <h2>How to use this page</h2>
+        <ol>
+          <li>Read the board. It lists all five resorts in one table, so you can compare them at a glance.
+            <ul>
+              <li>Sort by new snow. Click the &ldquo;24 hr&rdquo; column header to put the deepest overnight totals on top.</li>
+              <li>Check the base depth. A deep base means rocks and stumps are buried and more terrain is open.</li>
+            </ul>
+          </li>
+          <li>Check the avalanche forecast. Pick a region in the &ldquo;About Avalanche Danger&rdquo; box and read the full Utah Avalanche Center forecast before you leave the resort.</li>
+          <li>Look at the webcams. The saved stills and snow stakes show what each mountain looked like when this page was made.</li>
+        </ol>
+      </div>
+
+      <section class="sec story" id="reports">
+        <h2>Official snow reports</h2>
+        <p>Each link opens that resort's own snow report, or the Utah Avalanche Center forecast for the area.</p>
+        <div class="duo">
+          <div>
+            <h3>Resort snow reports</h3>
+            <ul class="outlinks">
+              <li><a href="https://www.alta.com/weather" target="_blank" rel="noopener">Alta</a></li>
+              <li><a href="https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/" target="_blank" rel="noopener">Snowbird</a></li>
+              <li><a href="https://www.parkcitymountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" target="_blank" rel="noopener">Park City</a></li>
+              <li><a href="https://www.snowbasin.com/the-mountain/mountain-report/" target="_blank" rel="noopener">Snowbasin</a></li>
+              <li><a href="https://www.skithebeav.com/mountain/conditions/" target="_blank" rel="noopener">Beaver Mountain</a></li>
+              <li><a href="https://www.skiutah.com/snowreport" target="_blank" rel="noopener">Ski Utah, all resorts</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Avalanche Center forecasts</h3>
+            <ul class="outlinks">
+              <li><a href="https://utahavalanchecenter.org/forecast/salt-lake" target="_blank" rel="noopener">Salt Lake</a> <span class="src">Alta, Snowbird, Park City</span></li>
+              <li><a href="https://utahavalanchecenter.org/forecast/ogden" target="_blank" rel="noopener">Ogden</a> <span class="src">Snowbasin</span></li>
+              <li><a href="https://utahavalanchecenter.org/forecast/logan" target="_blank" rel="noopener">Logan</a> <span class="src">Beaver Mountain</span></li>
+              <li><a href="https://utahavalanchecenter.org/forecast/provo" target="_blank" rel="noopener">Provo</a></li>
+              <li><a href="https://utahavalanchecenter.org/forecast/uintas" target="_blank" rel="noopener">Uintas</a></li>
+              <li><a href="https://utahavalanchecenter.org" target="_blank" rel="noopener">Utah Avalanche Center home</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr class="thin">
+      </section>
+
+      <p class="nav"><a href="#reports">OFFICIAL&nbsp;REPORTS</a> <a href="#news">TOP</a> <a href="#board">SNOW&nbsp;REPORT</a> <a href="#avy">AVALANCHE</a> <a href="#stake">CHARTS</a> <a href="#outlook">7-DAY</a> <a href="#report-card">AVY&nbsp;CARD</a> <a href="#cams">WEBCAMS</a></p>
+      <p class="ed">Utah Edition &middot; <span id="edDate"></span></p>
+
+      <div class="cols">
+        <div id="news">
+          <div id="stories"></div>
+
+          <section class="board story" id="board" aria-labelledby="boardH">
+            <h2 id="boardH"><a href="https://www.skiutah.com/snowreport" target="_blank" rel="noopener">The Board: your five resorts, sorted by new snow</a></h2>
+            <div style="overflow-x:auto">
+            <table>
+              <thead><tr>
+                <th><button data-k="name">Resort</button></th>
+                <th><button data-k="status">Status</button></th>
+                <th style="text-align:right"><button data-k="ovn">Overnight</button></th>
+                <th style="text-align:right"><button data-k="h24">24 hr</button></th>
+                <th style="text-align:right"><button data-k="base">Base</button></th>
+                <th style="text-align:right" class="hide-s"><button data-k="low">Tonight</button></th>
+                <th class="hide-s">7-day highs</th>
+              </tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+            </div>
+            <p class="posted">Inches &amp; &deg;F. Click a column to sort. Blue bars = days with a chance of snow (Sun&ndash;Sat). Resort names open that mountain's own snow report.</p>
+            <hr class="thin">
+          </section>
+
+        </div>
+
+        <aside class="dialog" id="avy" aria-labelledby="avyName">
+          <div class="title"><span class="box"></span><span class="name" id="avyName">About Avalanche Danger</span><span class="box"></span></div>
+          <div class="splash">
+            <div class="big">Utah Avalanche<small>Center &middot; Today's Forecast</small></div>
+            <svg viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 70 L0 48 L40 30 L62 40 L98 12 L130 36 L160 22 L200 44 L236 8 L270 34 L300 24 L330 40 L360 30 L360 70Z" fill="#e8eef8"/>
+              <path d="M98 12 L112 26 L104 24 L92 30Z M236 8 L252 26 L240 22 L228 28Z" fill="#fff"/>
+              <path d="M0 70 L0 58 L60 50 L120 60 L190 52 L260 62 L320 54 L360 60 L360 70Z" fill="#b9c7e2"/>
+            </svg>
+            <div class="lvl" id="avyLvl"></div>
+          </div>
+          <div class="dlg">
+            <div class="rgns" id="rgns" role="group" aria-label="Forecast region"></div>
+            <div class="row">
+              <div class="rose" id="rose"></div>
+              <div>
+                <p id="avyMeta" style="font-weight:bold"></p>
+                <p id="avyFor"></p>
+                <p id="avyProbs"></p>
+              </div>
+            </div>
+            <p id="avySum" style="margin-top:8px"></p>
+            <div class="scale"><div style="background:var(--low)">Low</div><div style="background:var(--mod)">Mod</div><div style="background:var(--con)">Consid.</div><div style="background:var(--high);color:#fff">High</div><div style="background:var(--ext);color:#fff">Extreme</div></div>
+            <div class="actions">
+              <a class="pbtn" href="https://utahavalanchecenter.org/observations" target="_blank" rel="noopener">Observations&hellip;</a>
+              <a class="pbtn def" id="avyFull" href="https://utahavalanchecenter.org" target="_blank" rel="noopener">Full Forecast</a>
+            </div>
+            <p class="copy">Summaries are short paraphrases of the Utah Avalanche Center forecast. Always read the full forecast before heading into the backcountry.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="sec story" id="stake" aria-labelledby="stakeH">
+        <h2 id="stakeH"><a href="#stake">Snow stake: how deep is it, and what fell today?</a></h2>
+        <div class="duo">
+          <figure class="chart"><div class="ctitle"><span>Base depth (in.) with last 24 hr highlighted</span><span>Chart 1</span></div>
+            <div class="plot"><div class="fig" id="figStake"></div><div class="legend" id="legStake"></div></div></figure>
+          <div style="overflow-x:auto"><table class="dt" id="tblLog"></table></div>
+        </div>
+        <p class="posted">The storm log gains a row every time the data refreshes, so the trend fills in over the season.</p>
+        <hr class="thin">
+      </section>
+
+      <section class="sec story" id="outlook" aria-labelledby="outH">
+        <h2 id="outH"><a href="#outlook">7-day outlook: highs, lows and snow chances</a></h2>
+        <div class="duo">
+          <figure class="chart"><div class="ctitle"><span>Daily high (&deg;F) &middot; &#10052; = chance of snow</span><span>Chart 2</span></div>
+            <div class="plot"><div class="fig" id="figTemp"></div><div class="legend" id="legTemp"></div></div></figure>
+          <div style="overflow-x:auto"><table class="dt wx" id="tblWx"></table></div>
+        </div>
+        <p class="posted">NWS point forecasts for each resort, via Ski Utah. Dashed line = 32&deg;F.</p>
+        <hr class="thin">
+      </section>
+
+      <section class="sec story" id="report-card" aria-labelledby="rcH">
+        <h2 id="rcH"><a href="https://utahavalanchecenter.org" target="_blank" rel="noopener">Avalanche report card: today vs. yesterday</a></h2>
+        <div class="duo">
+          <figure class="chart"><div class="ctitle"><span>Danger level by region (1 Low &rarr; 5 Extreme)</span><span>Chart 3</span></div>
+            <div class="plot"><div class="fig short" id="figAvy"></div><div class="legend"><span><i class="sq" style="background:#888"></i>Today</span><span><i style="background:#000;width:3px;height:12px"></i>Yesterday</span></div></div></figure>
+          <div style="overflow-x:auto"><table class="dt" id="tblAvy"></table></div>
+        </div>
+        <hr class="thin">
+      </section>
+
+      <section class="sec story" id="countdown" aria-labelledby="cdH">
+        <h2 id="cdH"><a href="#countdown">Opening day countdown</a></h2>
+        <div style="overflow-x:auto"><table class="dt" id="tblOpen"></table></div>
+        <hr class="thin">
+      </section>
+
+      <div id="panel-media" class="sec story">
+        <h2>Wasatch powder: video, photos &amp; data</h2>
+        <p>Here's what all those inches look like when the storms line up over Utah:</p>
+        <div class="video">
+          <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PeM66kFV5wQ" title="Wasatch skiing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="photos">
+          <figure>
+            <img src="images/ski-bootpack.jpg" alt="Skiers with skis strapped to their packs bootpacking up a steep snow couloir below granite peaks">
+            <figcaption>Bootpacking a couloir when it's too steep to skin.</figcaption>
+          </figure>
+          <figure>
+            <img class="low" src="images/ski-tour-sunrise.jpg" alt="Two ski tourers climbing a wide snow slope lit pink by sunrise below rocky peaks">
+            <figcaption>First light on the skin track.</figcaption>
+          </figure>
+        </div>
+
+        <p>Interactive chart: hover a mark and use the toolbar to filter.</p>
+        <div class="viz-wrap">
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<tableau-viz id="tableauViz"
+  src="https://public.tableau.com/views/Superstore_embedded_800x800/Overview"
+  width="800" height="700" toolbar="bottom" hide-tabs>
+</tableau-viz>
+        </div>
+        <hr class="thin">
+      </div>
+
+      <section class="cams story" id="cams" aria-labelledby="camH">
+        <h2 id="camH"><a id="camPage" href="https://www.skiutah.com/snowreport" target="_blank" rel="noopener">Webcams</a></h2>
+        <div class="camctl">
+          <label for="camSel">Show:</label>
+          <select id="camSel"></select>
+          <span id="camNote">Saved stills from each resort. Click one for a larger view.</span>
+        </div>
+        <div class="camgrid" id="camGrid"></div>
+        <div style="overflow-x:auto;margin-top:14px"><table class="dt" id="tblCams"></table></div>
+      </section>
+
+      <hr class="thin">
+      <p class="posted" style="text-align:center">Sources: <a href="https://www.skiutah.com/snowreport" target="_blank" rel="noopener">Ski Utah</a> &middot; <a href="https://utahavalanchecenter.org" target="_blank" rel="noopener">Utah Avalanche Center</a> &middot; <a href="https://opensnow.com/dailysnow/utah" target="_blank" rel="noopener">OpenSnow</a>. Webcam stills are saved in this site.<br>Best viewed at 1024x768 with thousands of colors.</p>
+      <p class="sitenav"><a href="index.html">Home</a> | <a href="resume.html">Résumé</a> | <a href="app.html">Powder Day Picker</a></p>
+    </main>
+  </div>
+
+  <div class="status"><span id="statusL">Done</span><span class="grow" id="statusM"></span><span>&#9729; Internet zone</span></div>
+</div>
+</div>
+
+<script>
+// UTAH SNOW CENTRAL — daily data file
+// Rewritten each morning by the refresh. Safe to hand-edit.
+// history[] gets one new entry per day so the trend charts grow over the season.
+window.SKI = {
+  updated: "2026-11-22T11:40:00-07:00",
+  updatedLabel: "Sun Nov 22, 2026 · 11:40 AM",
+  days: ["Today", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+
+  forecast: {
+    by: "Evan Thayer · OpenSnow Utah Daily",
+    posted: "Sun 7:36 AM",
+    text: "Ridging takes back over. Weak systems will try to reach Utah but should only manage a few light showers. A more active pattern may start next weekend and especially early next week.",
+    url: "https://opensnow.com/dailysnow/utah"
+  },
+  reporter: "Snowbird moved opening day up to Tue Nov 25, same day as Alta. Snowbasin follows on Thanksgiving (Nov 27). Park City and Beaver Mountain haven't set dates. Skinning uphill at a resort? Check its uphill policy first.",
+
+  // status: open | soon | tba | closed. openDate (YYYY-MM-DD) drives the countdown.
+  // highs/lows = Today..Sat (°F). snow = chance-of-snow % per day (0 = none mentioned, 1 = "a chance", no % given).
+  resorts: [
+    { id:"alta",      name:"Alta",                area:"Little Cottonwood", status:"soon", opens:"Tue Nov 25", openDate:"2026-11-25", ovn:null, h24:0, base:44,
+      highs:[26,24,29,29,28,31,35], lows:[15,10,17,15,20,24,null], snow:[0,0,0,0,0,0,1],
+      report:"https://www.alta.com/weather" },
+    { id:"snowbird",  name:"Snowbird",            area:"Little Cottonwood", status:"soon", opens:"Tue Nov 25", openDate:"2026-11-25", ovn:null, h24:0, base:45,
+      highs:[35,32,37,38,38,40,44], lows:[25,14,20,19,24,28,null], snow:[0,0,0,0,0,0,1],
+      report:"https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/" },
+    { id:"parkcity",  name:"Park City / Canyons", area:"Park City",         status:"tba",  opens:"TBA", openDate:null, ovn:null, h24:0, base:26,
+      highs:[27,25,29,30,30,33,36], lows:[22,15,20,20,25,29,null], snow:[0,0,0,0,0,0,1],
+      report:"https://www.parkcitymountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx" },
+    { id:"snowbasin", name:"Snowbasin",           area:"Ogden Valley",      status:"soon", opens:"Thu Nov 27", openDate:"2026-11-27", ovn:null, h24:1, base:21,
+      highs:[30,28,31,31,32,34,37], lows:[23,18,21,23,28,28,null], snow:[0,0,0,0,0,0,1],
+      report:"https://www.snowbasin.com/the-mountain/mountain-report/" },
+    { id:"beaver",    name:"Beaver Mountain",     area:"Logan Canyon",      status:"tba",  opens:"TBA", openDate:null, ovn:null, h24:0, base:21,
+      highs:[31,30,32,34,34,36,40], lows:[18,12,19,20,24,26,null], snow:[0,0,0,0,1,1,1],
+      extra:"~20\" storm total · uphill needs an armband",
+      report:"https://www.skithebeav.com/mountain/conditions/" }
+  ],
+
+  // one row per day: new snow (24 hr) and base depth by resort
+  history: [
+    { d:"Nov 21", h24:{alta:7, snowbird:8, parkcity:11, snowbasin:9, beaver:0}, base:{alta:45, snowbird:45, parkcity:29, snowbasin:21, beaver:21} },
+    { d:"Nov 22", h24:{alta:0, snowbird:0, parkcity:0,  snowbasin:1, beaver:0}, base:{alta:44, snowbird:45, parkcity:26, snowbasin:21, beaver:21} }
+  ],
+
+  // Utah Avalanche Center — summaries in our own words; always read the full forecast.
+  // rating: low | moderate | considerable | high | extreme | none ; prev = yesterday's rating
+  uac: [
+    { id:"salt-lake", name:"Salt Lake", rating:"moderate", prev:"considerable", by:"Brooke Maushund", issued:"Sun Nov 22 AM",
+      rose:"images/roses/salt-lake.png",
+      problems:["Persistent Weak Layer","Wind Drifted Snow"],
+      summary:"Down to Moderate on mid and upper slopes, but the UAC says not to let that fool you. On W–N–E aspects you can still trigger slides up to 3 ft deep on weak snow near the ground, sometimes from a distance and with no warning signs. Wind slabs 10–24\" deep are possible everywhere up high, and shallow rocks and stumps raise the stakes." },
+    { id:"ogden", name:"Ogden", rating:"none", prev:"none", by:"J.T. Robinson", issued:"Sat Nov 21 AM",
+      rose:"",
+      problems:["Normal Caution"],
+      summary:"14–24\" on the ground above 7,500 ft. Strong W/SW winds Friday likely built wind slabs on high ridges. Still too thin to ride responsibly — cracking and collapsing are your red flags. No danger ratings yet." },
+    { id:"logan", name:"Logan", rating:"none", prev:"none", by:"Toby Weed", issued:"Sat Nov 21 AM",
+      rose:"",
+      problems:["Wind Drifted Snow"],
+      summary:"About a foot above 8,500 ft, but still too shallow to ride safely. Wind-drifted storm snow could release on steep upper slopes. Regular rated forecasts start once there's enough snow. Go check your beacon batteries." },
+    { id:"provo", name:"Provo", rating:"moderate", prev:"considerable", by:"Brooke Maushund", issued:"Sun Nov 22 AM",
+      rose:"images/roses/provo.png",
+      problems:["Persistent Weak Layer","Wind Drifted Snow"],
+      summary:"Moderate on mid and upper slopes. W–N–E aspects can still produce slides up to 2.5 ft deep on the buried weak layer, possibly with no warning. Wind slabs 10–24\" deep are possible up high. Watch for shallow obstacles." },
+    { id:"uintas", name:"Uintas", rating:"none", prev:"none", by:"Ben VandenBos", issued:"Sat Nov 21 AM",
+      rose:"",
+      problems:["Persistent Weak Layer","New Snow"],
+      summary:"1–2+ ft of new snow sits on weak old snow, so the best-covered steep slopes are exactly where you're most likely to trigger a slide. Wind slabs, loose sluffs and sun shedding too. Where new snow fell on bare ground, concerns are low." }
+  ]
+};
+
+</script>
+<script>
+// UTAH SNOW CENTRAL — webcam list
+// type "img"  : direct still image, auto-refreshed every few minutes
+// stake:true puts the cam on the SNOW STAKES page too.
+window.CAMS = {
+  alta: { page:"https://www.alta.com/weather", cams:[
+    { n:"Collins Snow Stake", type:"img", src:"images/cams/alta-collins.jpg", stake:true },
+    { n:"Superior",           type:"img", src:"images/cams/alta-superior.jpg" },
+    { n:"High Rustler",       type:"img", src:"images/cams/alta-high-rustler.jpg" },
+    { n:"Sugarloaf",          type:"img", src:"images/cams/alta-sugarloaf.jpg" },
+    { n:"Greeley",            type:"img", src:"images/cams/alta-greeley.jpg" },
+    { n:"Collins Top",        type:"img", src:"images/cams/alta-collins-top.jpg" }
+  ]},
+  snowbird: { page:"https://www.snowbird.com/the-mountain/webcams/view-all-webcams/", cams:[
+    { n:"Snow Stake",      type:"img", src:"images/cams/snowbird-stake.jpg", stake:true },
+    { n:"Peruvian Gulch",  type:"img", src:"images/cams/snowbird-peruvian.jpg" },
+    { n:"Panorama 1",      type:"img", src:"images/cams/snowbird-pano-1.jpg" },
+    { n:"Panorama 2",      type:"img", src:"images/cams/snowbird-pano-2.jpg" }
+  ]},
+  parkcity: { page:"https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx", cams:[
+    { n:"Lookout Cabin (Canyons)", type:"img", src:"images/cams/parkcity-lookout.jpg" },
+    { n:"Top of Crescent",         type:"img", src:"images/cams/parkcity-crescent.jpg" },
+    { n:"Crescent Ridge",          type:"img", src:"images/cams/parkcity-ridge.jpg" },
+    { n:"Mountain Village",        type:"img", src:"images/cams/parkcity-village.jpg" }
+  ]},
+  snowbasin: { page:"https://www.snowbasin.com/the-mountain/web-cams/", cams:[
+    { n:"Snowstake",        type:"img", src:"images/cams/snowbasin-stake.jpg", stake:true },
+    { n:"Mt. Ogden",        type:"img", src:"images/cams/snowbasin-ogden.jpg" },
+    { n:"John Paul",        type:"img", src:"images/cams/snowbasin-john-paul.jpg" },
+    { n:"Middle Bowl Base", type:"img", src:"images/cams/snowbasin-middle-bowl.jpg" },
+    { n:"Strawberry Patio", type:"img", src:"images/cams/snowbasin-strawberry.jpg" },
+    { n:"Base of Wildcat",  type:"img", src:"images/cams/snowbasin-wildcat.jpg" },
+    { n:"Base Area",        type:"img", src:"images/cams/snowbasin-base.jpg" }
+  ]},
+  beaver: { page:"https://www.skithebeav.com/mountain/conditions/", cams:[
+    { n:"Snow Depth Board", type:"img", src:"images/cams/beaver-board.jpg", stake:true },
+    { n:"Lodge View",       type:"img", src:"images/cams/beaver-lodge.jpg" },
+    { n:"Cabin Cam",        type:"img", src:"images/cams/beaver-cabin.jpg" }
+  ]}
+};
+
+</script>
+<script>
+{
+  const D = window.SKI || {resorts:[],uac:[],days:[]};
+  const C = window.CAMS || {};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const okUrl = u => /^https?:\/\//.test(u || "");
+  const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+  const RATE = {low:["var(--low)","#000","LOW"],moderate:["var(--mod)","#000","MODERATE"],considerable:["var(--con)","#000","CONSIDERABLE"],high:["var(--high)","#fff","HIGH"],extreme:["var(--ext)","#fff","EXTREME"],none:["var(--none)","#000","NOT RATED YET"]};
+  const RANK = ["none","low","moderate","considerable","high","extreme"];
+  const COVERS = {"salt-lake":"Alta, Snowbird, Park City / Canyons","ogden":"Snowbasin","logan":"Beaver Mountain","provo":"Provo Canyon","uintas":"Western Uintas"};
+  const inch = v => (v === null || v === undefined) ? "&mdash;" : v + "&Prime;";
+  const nameOf = id => (D.resorts.find(r => r.id === id) || {name:id}).name;
+  const posted = "Posted on " + (D.updatedLabel || "");
+  D.resorts.forEach(r => { r.low = r.lows ? r.lows[0] : r.low; r.snowDays = (r.snow || []).map((v,i) => v ? i : -1).filter(i => i >= 0); });
+  const COL = {alta:"#1c5bd6", snowbird:"#e8740c", parkcity:"#0f8f6e", snowbasin:"#a33cc4", beaver:"#c9302c"};
+  const colOf = id => COL[id] || "#666";
+
+  const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); };
+  tick(); setInterval(tick, 20000);
+  $("#edDate").textContent = "Snow report updated " + (D.updatedLabel || "--");
+  $("#statusM").textContent = "Data from " + (D.updatedLabel || "--");
+
+  /* stories */
+  const byNew = D.resorts.filter(r => r.h24 !== null && r.h24 !== undefined).sort((a,b) => b.h24 - a.h24);
+  const lead = byNew[0];
+  const camLink = id => C[id] ? ` <a href="#cams" data-cam="${esc(id)}">[cams]</a>` : "";
+  const soon = D.resorts.filter(r => r.status === "soon").sort((a,b) => {
+    const p = s => { const d = Date.parse((s||"").replace(/^~/,"").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /,"") + " 2026"); return isNaN(d) ? 9e15 : d; };
+    return p(a.opens) - p(b.opens);
+  });
+  const worst = [...D.uac].sort((a,b) => RANK.indexOf(b.rating) - RANK.indexOf(a.rating))[0];
+  const stories = [];
+  if (lead) stories.push({
+    h:`${lead.name} leads with ${lead.h24} inches in 24 hours`, href:lead.report,
+    items: byNew.map(r => `<a href="${esc(r.report)}" target="_blank" rel="noopener">${esc(r.name)}: ${r.h24}&Prime; new${r.ovn ? `, ${r.ovn}&Prime; overnight` : ""}, ${r.base ? r.base + "&Prime; base" : "no base reported"}</a>${camLink(r.id)}${r.extra ? ` <span class="src">${esc(r.extra)}</span>` : ""}`)
+  });
+  if (worst) stories.push({
+    h: worst.rating === "none" ? "Avalanche Center: early-season snowpack, ratings not issued yet" : `Avalanche danger ${worst.rating.toUpperCase()} in the ${worst.name} mountains`,
+    href:"https://utahavalanchecenter.org/forecast/" + worst.id,
+    items: D.uac.map(u => `<a href="#avy" data-avy="${esc(u.id)}">${esc(u.name)}: ${esc((RATE[u.rating] || RATE.none)[2].toLowerCase())}${u.problems && u.problems.length ? " &mdash; " + esc(u.problems.join(", ")) : ""}</a> <span class="src">${esc(COVERS[u.id] || "")}</span>`)
+  });
+  stories.push({
+    h:`Opening day watch: ${soon[0] ? soon[0].name + " first on " + soon[0].opens : "dates still TBA"}`, href:"https://www.skiutah.com/snowreport",
+    items: D.resorts.filter(r => r.status === "open").concat(soon, D.resorts.filter(r => !["open","soon"].includes(r.status)))
+      .map(r => `${r.status === "open" ? "<b>OPEN</b> " : ""}${esc(r.name)} &mdash; ${esc(r.opens)}${camLink(r.id)}`)
+  });
+  if (D.forecast) stories.push({
+    id:"forecast", h:"Forecast: " + D.forecast.text.split(". ")[0].replace(/\.$/,""), href:D.forecast.url,
+    items:[ `${esc(D.forecast.text)} <span class="src">${esc(D.forecast.by)} &middot; ${esc(D.forecast.posted)}</span>`,
+            D.reporter ? `${esc(D.reporter)} <span class="src">Ski Utah snow reporter</span>` : "" ].filter(Boolean)
+  });
+  $("#stories").innerHTML = stories.map(s => `<article class="story"${s.id ? ` id="${s.id}"` : ""}>
+      <h2><a href="${okUrl(s.href) ? esc(s.href) : "#"}"${okUrl(s.href) ? ' target="_blank" rel="noopener"' : ""}>${esc(s.h)}</a></h2>
+      <ol>${s.items.map(i => `<li>${i}</li>`).join("")}</ol>
+      <p class="posted">${esc(posted)}</p><hr class="thin">
+    </article>`).join("");
+
+  /* board */
+  let sortK = store.get("usc_sort") || "h24", sortDir = sortK === "name" ? 1 : -1;
+  const ORDER = {open:0,soon:1,tba:2,closed:3};
+  function drawBoard(){
+    const rows = D.resorts.slice().sort((a,b) => {
+      let x = a[sortK], y = b[sortK];
+      if (sortK === "name") return sortDir * String(x).localeCompare(String(y));
+      if (sortK === "status") { x = ORDER[x]; y = ORDER[y]; }
+      x = x ?? -1; y = y ?? -1;
+      return sortDir * (x - y) || a.name.localeCompare(b.name);
+    });
+    const allHi = D.resorts.flatMap(r => r.highs || []);
+    const lo = Math.min(...allHi), hi = Math.max(...allHi);
+    const topH = Math.max(...D.resorts.map(r => r.h24 || 0));
+    $("#tbody").innerHTML = rows.map(r => {
+      const lbl = {open:"OPEN",soon:"SOON",tba:"TBA",closed:"CLOSED"}[r.status] || "";
+      const spark = (r.highs || []).map((t,i) => `<span class="${(r.snowDays||[]).includes(i) ? "s" : ""}" style="height:${4 + 16*(t-lo)/Math.max(1,hi-lo)}px" title="${esc(D.days[i])}: high ${t}°"></span>`).join("");
+      const nm = okUrl(r.report) ? `<a href="${esc(r.report)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
+      return `<tr class="${r.h24 && r.h24 === topH ? "top" : ""}">
+        <td>${nm}</td>
+        <td><span class="st ${esc(r.status)}">${lbl}</span> <small>${esc(r.opens)}</small></td>
+        <td class="r">${inch(r.ovn)}</td><td class="r"><b>${inch(r.h24)}</b></td><td class="r">${inch(r.base)}</td>
+        <td class="r hide-s">${r.low ?? "&mdash;"}&deg;</td>
+        <td class="hide-s"><span class="spark">${spark}</span></td></tr>`;
+    }).join("");
+  }
+  document.querySelector(".board thead").addEventListener("click", e => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    if (sortK === b.dataset.k) sortDir *= -1; else { sortK = b.dataset.k; sortDir = sortK === "name" ? 1 : -1; }
+    store.set("usc_sort", sortK); drawBoard();
+  });
+  drawBoard();
+
+  /* avalanche dialog */
+  let avySel = store.get("usc_uac") || (D.uac[0] && D.uac[0].id);
+  function drawAvy(){
+    const u = D.uac.find(x => x.id === avySel) || D.uac[0]; if (!u) return;
+    avySel = u.id;
+    const r = RATE[u.rating] || RATE.none;
+    $("#rgns").innerHTML = D.uac.map(x => `<button class="pbtn" type="button" data-u="${esc(x.id)}" aria-pressed="${x.id === u.id}"><span class="d" style="background:${(RATE[x.rating]||RATE.none)[0]}"></span>${esc(x.name)}</button>`).join("");
+    $("#avyName").textContent = "About " + u.name + " Avalanche Danger";
+    const lv = $("#avyLvl"); lv.textContent = r[2]; lv.style.background = r[0]; lv.style.color = r[1];
+    $("#rose").innerHTML = u.rose ? `<img src="${esc(u.rose)}" alt="Danger rose, ${esc(u.name)}">` : "No danger rose yet &mdash; early season";
+    $("#avyMeta").textContent = `${u.name} Area Mountains · ${u.issued} · ${u.by}`;
+    $("#avyFor").textContent = COVERS[u.id] ? "Covers: " + COVERS[u.id] : "";
+    $("#avyProbs").innerHTML = (u.problems || []).map(p => `<span class="prob">${esc(p)}</span>`).join("");
+    $("#avySum").textContent = u.summary;
+    $("#avyFull").href = "https://utahavalanchecenter.org/forecast/" + encodeURIComponent(u.id);
+  }
+  $("#rgns").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; avySel = b.dataset.u; store.set("usc_uac", avySel); drawAvy(); });
+  drawAvy();
+
+  /* cams */
+  const ids = Object.keys(C);
+  let camSel = store.get("usc_cam") || "all";
+  $("#camSel").innerHTML = `<option value="all">All five resorts</option><option value="stakes">&#9733; Snow stakes only</option>` + ids.map(id => `<option value="${esc(id)}">${esc(nameOf(id))} (${C[id].cams.length})</option>`).join("");
+  function card(c, rid){
+    const cap = (rid ? `<b>${esc(nameOf(rid))}</b> &middot; ` : "") + esc(c.n);
+    const scr = `<a class="full" href="${esc(c.src)}" target="_blank" rel="noopener" aria-label="Open ${esc(c.n)} full size"><img src="${esc(c.src)}" alt="${esc(c.n)} webcam" loading="lazy"></a>`;
+    return `<figure class="cam"><div class="screen">${scr}</div><figcaption><span>${cap}</span></figcaption></figure>`;
+  }
+  function drawCams(){
+    if (!["all","stakes"].includes(camSel) && !C[camSel]) camSel = "all";
+    $("#camSel").value = camSel;
+    const cp = $("#camPage");
+    if (camSel === "all" || camSel === "stakes") {
+      $("#camGrid").innerHTML = ids.flatMap(id => C[id].cams.filter(c => camSel === "all" || c.stake).map(c => card(c, id))).join("");
+      cp.textContent = camSel === "all" ? "Webcams: saved stills from all five mountains" : "Webcams: every snow stake, side by side";
+      cp.removeAttribute("href");
+    } else {
+      $("#camGrid").innerHTML = C[camSel].cams.map(c => card(c)).join("");
+      cp.textContent = `Webcams: ${nameOf(camSel)}`;
+      if (okUrl(C[camSel].page)) cp.href = C[camSel].page;
+    }
+  }
+  $("#camSel").addEventListener("change", e => { camSel = e.target.value; store.set("usc_cam", camSel); drawCams(); });
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-cam]");
+    if (a) { camSel = a.dataset.cam; store.set("usc_cam", camSel); drawCams(); }
+    const v = e.target.closest("[data-avy]");
+    if (v) { avySel = v.dataset.avy; store.set("usc_uac", avySel); drawAvy(); }
+  });
+  $("#tbRefresh").addEventListener("click", () => location.reload());
+  drawCams();
+
+
+  /* ---------- charts & tables ---------- */
+  const tip = $("#tip"), pageEl = document.querySelector(".page");
+  function showTip(e, html){
+    tip.innerHTML = html; tip.style.display = "block";
+    const pr = pageEl.getBoundingClientRect();
+    let x = e.clientX - pr.left + 14, y = e.clientY - pr.top + 14;
+    const w = tip.offsetWidth;
+    if (x + w > pr.width - 6) x = e.clientX - pr.left - w - 14;
+    tip.style.left = Math.max(4, x) + "px"; tip.style.top = y + "px";
+  }
+  const hideTip = () => { tip.style.display = "none"; };
+  function wireTips(el){
+    el.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.getAttribute("data-tip")); else hideTip(); });
+    el.addEventListener("mouseleave", hideTip);
+  }
+  function legend(el, items, kind){
+    el.innerHTML = items.map(([c,l]) => `<span><i class="${kind === "sq" ? "sq" : ""}" style="background:${c}"></i>${esc(l)}</span>`).join("");
+  }
+  function onSize(el, draw){ const ro = new ResizeObserver(() => draw()); ro.observe(el); draw(); }
+  const R = D.resorts;
+
+  /* Chart 1: snow stake columns */
+  const fStake = $("#figStake");
+  legend($("#legStake"), R.map(r => [colOf(r.id), r.name]).concat([["repeating-linear-gradient(45deg,#000 0 2px,#fff 2px 4px)","New in 24 hr"]]), "sq");
+  onSize(fStake, () => {
+    const W = fStake.clientWidth, H = fStake.clientHeight; if (!W) return;
+    const m = {l:40, r:10, t:22, b:40}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const maxV = Math.max(12, ...R.map(r => r.base || 0)); const top = Math.ceil(maxV / 12) * 12;
+    const y = v => m.t + ih - ih * v / top;
+    const bw = Math.min(56, iw / R.length * 0.55), step = iw / R.length;
+    let s = `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2" height="5" fill="#000"/></pattern></defs>`;
+    for (let v = 0; v <= top; v += 6) s += `<line class="gr" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>` + (v % 12 === 0 ? `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}"</text>` : "");
+    s += `<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}"/><line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}"/>`;
+    R.forEach((r, i) => {
+      const cx = m.l + step * i + step / 2, b = r.base || 0, n = Math.min(r.h24 || 0, b);
+      const tipTxt = `<b>${esc(r.name)}</b><br>Base: ${r.base ?? "—"}"<br>New in 24 hr: ${r.h24 ?? "—"}"`;
+      if (b) {
+        s += `<rect x="${cx - bw/2}" y="${y(b)}" width="${bw}" height="${y(0) - y(b)}" fill="${colOf(r.id)}" rx="3"/>`;
+        if (n) s += `<rect x="${cx - bw/2}" y="${y(b)}" width="${bw}" height="${y(0) - y(n)}" fill="url(#hatch)" stroke="#000" stroke-width="1" rx="3"/>`;
+        s += `<text x="${cx}" y="${y(b) - 6}" text-anchor="middle" style="font-weight:bold">${b}"${n ? ` (+${n})` : ""}</text>`;
+      } else s += `<text x="${cx}" y="${y(0) - 6}" text-anchor="middle">no base</text>`;
+      s += `<rect x="${cx - step/2}" y="${m.t}" width="${step}" height="${ih}" fill="transparent" data-tip="${esc(tipTxt)}"/>`;
+      const short = W < 520 ? r.name.split(/[ /]/)[0] : r.name;
+      s += `<text x="${cx}" y="${m.t + ih + 16}" text-anchor="middle">${esc(short)}</text>`;
+    });
+    fStake.innerHTML = `<svg role="img" aria-label="Base depth by resort">${s}</svg>`;
+  });
+  wireTips(fStake);
+
+  /* Storm log table */
+  const hist = D.history || [];
+  $("#tblLog").innerHTML = `<caption>Storm log &mdash; new snow (24 hr), inches</caption>
+    <tr><th>Date</th>${R.map(r => `<th class="r"><span class="sw" style="background:${colOf(r.id)}"></span>${esc(r.name.split(" /")[0])}</th>`).join("")}</tr>
+    ${hist.map(d => `<tr><td>${esc(d.d)}</td>${R.map(r => `<td class="r">${d.h24 && d.h24[r.id] != null ? d.h24[r.id] + "&Prime;" : "&mdash;"}</td>`).join("")}</tr>`).join("")}
+    <tr><td><b>Logged total</b></td>${R.map(r => `<td class="r"><b>${hist.reduce((a,d) => a + ((d.h24 && d.h24[r.id]) || 0), 0)}&Prime;</b></td>`).join("")}</tr>
+    <tr><td>Base change</td>${R.map(r => { const a = hist[0] && hist[0].base[r.id], b = hist.length && hist[hist.length-1].base[r.id]; const dlt = (a != null && b != null) ? b - a : null; return `<td class="r">${dlt == null ? "&mdash;" : (dlt > 0 ? "+" : "") + dlt + "&Prime;"}</td>`; }).join("")}</tr>`;
+
+  /* Chart 2: 7-day highs */
+  const fTemp = $("#figTemp");
+  legend($("#legTemp"), R.map(r => [colOf(r.id), r.name]));
+  onSize(fTemp, () => {
+    const W = fTemp.clientWidth, H = fTemp.clientHeight; if (!W) return;
+    const m = {l:36, r:14, t:22, b:30}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const all = R.flatMap(r => r.highs || []).concat([32]);
+    const lo = Math.floor((Math.min(...all) - 3) / 5) * 5, hi = Math.ceil((Math.max(...all) + 3) / 5) * 5;
+    const n = D.days.length, x = i => m.l + iw * i / (n - 1), y = v => m.t + ih - ih * (v - lo) / (hi - lo);
+    let s = "";
+    for (let v = lo; v <= hi; v += 5) s += `<line class="gr" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}°</text>`;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(32)}" y2="${y(32)}" stroke="#000" stroke-dasharray="5 4"/><text x="${W - m.r}" y="${y(32) - 4}" text-anchor="end">32°</text>`;
+    s += `<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}"/><line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}"/>`;
+    D.days.forEach((d, i) => { s += `<text x="${x(i)}" y="${m.t + ih + 18}" text-anchor="middle">${esc(d)}</text>`; });
+    R.forEach(r => {
+      const pts = (r.highs || []).map((v, i) => [x(i), y(v)]);
+      s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${colOf(r.id)}" stroke-width="2" stroke-linejoin="round"/>`;
+      pts.forEach((p, i) => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${colOf(r.id)}" stroke="#fff" stroke-width="2"/>`; });
+    });
+    // snow flags: one flake per day if any resort has a chance
+    D.days.forEach((d, i) => { if (R.some(r => (r.snow || [])[i])) s += `<text x="${x(i)}" y="${m.t - 6}" text-anchor="middle" style="font-size:14px;fill:#1c5bd6">❄</text>`; });
+    // hover columns
+    D.days.forEach((d, i) => {
+      const rows = R.map(r => `<span style="color:${colOf(r.id)}">■</span> ${esc(r.name)}: ${r.highs[i]}° / ${r.lows && r.lows[i] != null ? r.lows[i] + "°" : "—"}${(r.snow || [])[i] ? " ❄" + (r.snow[i] > 1 ? " " + r.snow[i] + "%" : "") : ""}`).join("<br>");
+      s += `<rect x="${x(i) - iw/(n-1)/2}" y="${m.t}" width="${iw/(n-1)}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${esc(d)}</b> — high / low<br>${rows}`)}"/>`;
+    });
+    fTemp.innerHTML = `<svg role="img" aria-label="7-day high temperatures by resort">${s}</svg>`;
+  });
+  wireTips(fTemp);
+
+  /* Forecast table */
+  const cold = t => t == null ? "#fff" : t <= 20 ? "#cfe0ff" : t <= 28 ? "#e3edff" : t <= 34 ? "#f3f7ff" : "#fff6e6";
+  $("#tblWx").innerHTML = `<caption>Forecast grid &mdash; high / low &deg;F</caption>
+    <tr><th>Resort</th>${D.days.map(d => `<th class="c" style="text-align:center">${esc(d)}</th>`).join("")}</tr>
+    ${R.map(r => `<tr><td><span class="sw" style="background:${colOf(r.id)}"></span>${esc(r.name.split(" /")[0])}</td>${D.days.map((d,i) => {
+      const sn = (r.snow || [])[i];
+      return `<td class="c" style="background:${cold(r.highs[i])}">${r.highs[i]}&deg;<small>${r.lows && r.lows[i] != null ? r.lows[i] + "&deg;" : "&mdash;"}${sn ? ` <span class="flake" title="Chance of snow">&#10052;${sn > 1 ? sn + "%" : ""}</span>` : ""}</small></td>`;
+    }).join("")}</tr>`).join("")}`;
+
+  /* Chart 3: avalanche levels */
+  const fAvy = $("#figAvy");
+  const LV = r => Math.max(0, RANK.indexOf(r));
+  onSize(fAvy, () => {
+    const W = fAvy.clientWidth, H = fAvy.clientHeight; if (!W) return;
+    const m = {l:72, r:16, t:14, b:24}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const x = v => m.l + iw * v / 5, rowH = ih / D.uac.length, bh = Math.min(22, rowH * 0.6);
+    let s = "";
+    for (let v = 0; v <= 5; v++) s += `<line class="gr" x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${m.t + ih}"/>` + (v ? `<text x="${x(v)}" y="${m.t + ih + 16}" text-anchor="middle">${v}</text>` : "");
+    s += `<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}"/>`;
+    D.uac.forEach((u, i) => {
+      const cy = m.t + rowH * i + rowH / 2, lv = LV(u.rating), pv = LV(u.prev), rr = RATE[u.rating] || RATE.none;
+      s += `<text x="${m.l - 8}" y="${cy + 4}" text-anchor="end" style="font-weight:bold">${esc(u.name)}</text>`;
+      if (lv) s += `<rect x="${m.l}" y="${cy - bh/2}" width="${x(lv) - m.l}" height="${bh}" fill="${rr[0]}" stroke="#000" rx="3"/><text x="${x(Math.max(lv,pv)) + 8}" y="${cy + 4}">${esc(rr[2].toLowerCase())}</text>`;
+      else s += `<text x="${m.l + 8}" y="${cy + 4}" style="fill:#666;font-style:italic">not rated yet</text>`;
+      if (pv) s += `<line x1="${x(pv)}" x2="${x(pv)}" y1="${cy - bh/2 - 4}" y2="${cy + bh/2 + 4}" stroke="#000" stroke-width="3"/>`;
+      s += `<rect x="0" y="${cy - rowH/2}" width="${W}" height="${rowH}" fill="transparent" data-tip="${esc(`<b>${esc(u.name)}</b><br>Today: ${esc((RATE[u.rating]||RATE.none)[2].toLowerCase())}<br>Yesterday: ${esc((RATE[u.prev]||RATE.none)[2].toLowerCase())}`)}"/>`;
+    });
+    fAvy.innerHTML = `<svg role="img" aria-label="Avalanche danger by region">${s}</svg>`;
+  });
+  wireTips(fAvy);
+
+  /* Avalanche table */
+  const chip = k => { const r = RATE[k] || RATE.none; return `<span class="chip" style="background:${r[0]};color:${r[1]}">${esc(r[2])}</span>`; };
+  $("#tblAvy").innerHTML = `<caption>Utah Avalanche Center &mdash; by region</caption>
+    <tr><th>Region</th><th>Today</th><th>Trend</th><th>Problems</th><th>Covers</th><th>Issued</th></tr>
+    ${D.uac.map(u => { const d = LV(u.rating) - LV(u.prev); const tr = !LV(u.rating) && !LV(u.prev) ? "&mdash;" : d < 0 ? '<span class="ok">&#9660; down</span>' : d > 0 ? '<span class="bad">&#9650; up</span>' : "steady";
+      return `<tr><td><a href="#avy" data-avy="${esc(u.id)}">${esc(u.name)}</a></td><td>${chip(u.rating)}</td><td>${tr}</td><td style="font-size:13px">${esc((u.problems || []).join(", "))}</td><td style="font-size:13px">${esc(COVERS[u.id] || "")}</td><td style="font-size:13px;white-space:nowrap">${esc(u.issued)}<br>${esc(u.by)}</td></tr>`; }).join("")}`;
+
+  /* Opening countdown table */
+  const today = new Date(D.updated || Date.now()); today.setHours(0,0,0,0);
+  const daysTo = s => { if (!s) return null; const d = new Date(s + "T00:00:00"); return Math.round((d - today) / 864e5); };
+  const oRows = R.map(r => ({r, n: r.status === "open" ? 0 : daysTo(r.openDate)})).sort((a,b) => (a.n ?? 999) - (b.n ?? 999));
+  const maxN = Math.max(7, ...oRows.map(o => o.n || 0));
+  $("#tblOpen").innerHTML = `<tr><th>Resort</th><th>Opening day</th><th class="r">Days to go</th><th style="width:40%">Countdown</th><th>Status</th></tr>
+    ${oRows.map(({r,n}) => `<tr><td><span class="sw" style="background:${colOf(r.id)}"></span>${esc(r.name)}</td><td>${esc(r.opens)}</td>
+      <td class="r"><b>${r.status === "open" ? "OPEN" : n == null ? "TBA" : n <= 0 ? "Today!" : n}</b></td>
+      <td>${n != null && n > 0 ? `<div class="cd" style="width:${100 * n / maxN}%"></div>` : r.status === "open" ? "&#10052; lifts spinning" : '<span style="color:#666;font-style:italic">waiting on snow</span>'}</td>
+      <td><span class="st ${esc(r.status)}">${{open:"OPEN",soon:"SOON",tba:"TBA",closed:"CLOSED"}[r.status] || ""}</span></td></tr>`).join("")}`;
+
+  /* Cam list: stills are files in this site, so every one is available. */
+  function drawCamTable(){
+    let tot = 0;
+    const rows = ids.map(id => {
+      const cs = C[id].cams;
+      tot += cs.length;
+      const names = cs.map(c => `<span class="ok">&#9679;</span> ${esc(c.n)}`).join(", ");
+      return `<tr><td><a href="#cams" data-cam="${esc(id)}">${esc(nameOf(id))}</a></td><td class="r ok">${cs.length}</td><td class="r">0</td><td style="font-size:13px">${names}</td></tr>`;
+    }).join("");
+    $("#tblCams").innerHTML = `<caption>Cam stills saved with this page &mdash; ${tot} of ${tot}</caption><tr><th>Resort</th><th class="r">Saved</th><th class="r">Missing</th><th>Cams</th></tr>${rows}`;
+  }
+  drawCamTable();
+
+  const loadedAt = Date.now();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - loadedAt > 3 * 3600 * 1000) location.reload(); });
+}
+</script>
+</body>
+</html>

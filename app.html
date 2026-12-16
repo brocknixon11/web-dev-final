@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powder Day Picker</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 880px;
+    padding: 24px 20px 40px;
+    background: #e5e4e2;            /* platinum gray */
+    color: #111111;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  a { color: #1f5fbf; }
+  h1 { font-size: 2.4em; margin: 6px 0 4px; letter-spacing: 0.02em; }
+  .tagline { margin: 0 0 20px; color: #333; }
+  .layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+
+  .question {
+    background: #f4f4f2; border: 2px solid #111; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .question.current { border-color: #1f5fbf; box-shadow: 4px 4px 0 #1f5fbf; }
+  .question h2 { font-size: 1.1em; margin: 0 0 10px; }
+  .question h2 span { color: #1f5fbf; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices button {
+    font: inherit; font-size: 15px; cursor: pointer;
+    background: #fff; color: #111; border: 2px solid #111; padding: 6px 12px;
+  }
+  .choices button kbd { font-family: "Courier New", monospace; font-size: 13px; color: #555; margin-right: 4px; }
+  .choices button:hover, .choices button:focus-visible { outline: none; border-color: #1f5fbf; }
+  .choices button[aria-pressed="true"] { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
+  .choices button[aria-pressed="true"] kbd { color: #dbe6f7; }
+
+  .result { background: #111; color: #f4f4f2; padding: 20px; position: sticky; top: 16px; min-height: 260px; }
+  .result .label { font-family: "Courier New", monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: #9fb7e0; margin: 0; }
+  .result h2 { font-size: 2.1em; margin: 6px 0 4px; }
+  .result .canyon { margin: 0 0 12px; color: #cfcfcf; }
+  .result ul { margin: 0 0 12px; padding-left: 20px; }
+  .result li { margin-bottom: 4px; }
+  .result .warn { border-left: 4px solid #1f5fbf; padding-left: 10px; color: #dbe6f7; font-size: 15px; }
+  .meter { height: 8px; background: #333; margin: 6px 0 14px; }
+  .meter span { display: block; height: 100%; background: #1f5fbf; transition: width .25s; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+  .reset { font: inherit; cursor: pointer; background: #111; color: #fff; border: 2px solid #111; padding: 8px 16px; }
+  .reset:hover, .reset:focus-visible { background: #1f5fbf; border-color: #1f5fbf; outline: none; }
+  .keys { font-size: 14px; color: #333; }
+  .keys kbd { font-family: "Courier New", monospace; background: #111; color: #fff; padding: 0 5px; font-size: 13px; }
+  .note { margin-top: 28px; font-size: 14px; color: #333; text-align: center; }
+</style>
+</head>
+<body>
+
+<p><a href="scratch.html">&larr; Back to Utah Snow Central</a></p>
+
+<h1>Powder Day Picker</h1>
+<p class="tagline">Answer four quick questions and get one Utah resort for tomorrow morning, with the reasons why.</p>
+
+<div class="layout">
+  <div id="questions"></div>
+
+  <aside class="result" aria-live="polite" id="result"></aside>
+</div>
+
+<div class="controls">
+  <button type="button" class="reset" id="reset">Reset</button>
+  <span class="keys">Keyboard: <kbd>&uarr;</kbd><kbd>&darr;</kbd> pick a question, <kbd>1</kbd>&ndash;<kbd>5</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd> pick an answer, <kbd>R</kbd> reset.</span>
+</div>
+
+<p class="note">Built as a class project with help from AI, then edited.</p>
+
+<script>
+(() => {
+  // ---------- Resorts ----------
+  const RESORTS = {
+    alta:    { name: 'Alta',            canyon: 'Little Cottonwood Canyon' },
+    bird:    { name: 'Snowbird',        canyon: 'Little Cottonwood Canyon' },
+    pc:      { name: 'Park City',       canyon: 'Park City' },
+    basin:   { name: 'Snowbasin',       canyon: 'Ogden Valley' },
+    beaver:  { name: 'Beaver Mountain', canyon: 'Logan Canyon' }
+  };
+  const ORDER = ['alta', 'bird', 'pc', 'basin', 'beaver'];
+
+  // ---------- Questions ----------
+  // Each answer adds points to resorts and can add a reason for them.
+  const QUESTIONS = [
+    {
+      id: 'canyon', title: 'Which way are you driving?',
+      answers: [
+        { label: 'Little Cottonwood', pts: { alta: 3, bird: 3 }, why: { alta: 'It\'s in Little Cottonwood, where storms tend to stack up the deepest snow.', bird: 'It\'s in Little Cottonwood, where storms tend to stack up the deepest snow.' } },
+        { label: 'Park City',         pts: { pc: 4 },            why: { pc: 'It\'s right where you want to be, with no canyon road to wait on.' } },
+        { label: 'Ogden Valley',      pts: { basin: 4 },         why: { basin: 'It\'s the big Ogden Valley mountain, and it usually has fewer people than the Cottonwoods.' } },
+        { label: 'Logan Canyon',      pts: { beaver: 4 },        why: { beaver: 'It\'s the Logan Canyon pick: small, family-run, and relaxed.' } },
+        { label: 'Anywhere',          pts: {},                   why: {} }
+      ]
+    },
+    {
+      id: 'ride', title: 'Skis or snowboard?',
+      answers: [
+        { label: 'Skis',      pts: {},             why: {} },
+        { label: 'Snowboard', pts: { alta: -100 }, why: {} }
+      ]
+    },
+    {
+      id: 'level', title: 'How hard do you want to ski?',
+      answers: [
+        { label: 'Cruise groomers', pts: { pc: 2, basin: 2, beaver: 2 }, why: { pc: 'It has a huge amount of groomed terrain to cruise.', basin: 'Its long, wide groomers are some of the best in the state.', beaver: 'Its mellow, uncrowded runs are perfect for an easy day.' } },
+        { label: 'A little of both', pts: { alta: 1, bird: 1, pc: 1, basin: 1 }, why: {} },
+        { label: 'Steep and deep',   pts: { alta: 3, bird: 3, basin: 1 }, why: { alta: 'Its steep chutes and bowls hold powder for days.', bird: 'It has some of the steepest, biggest terrain in Utah, with a tram to lap it.', basin: 'It has real steeps too, including the Olympic downhill terrain.' } }
+      ]
+    },
+    {
+      id: 'leave', title: 'Will you leave the resort boundary?',
+      answers: [
+        { label: 'No, staying in bounds', pts: {}, why: {} },
+        { label: 'Yes, backcountry',      pts: { alta: 2, bird: 2 }, why: { alta: 'Little Cottonwood has classic backcountry terrain right next to the resort.', bird: 'Little Cottonwood has classic backcountry terrain right next to the resort.' } }
+      ]
+    }
+  ];
+
+  // ---------- State ----------
+  let picks = QUESTIONS.map(() => null);
+  let current = 0;
+
+  // ---------- Build the question cards ----------
+  const qBox = document.getElementById('questions');
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question';
+    card.id = 'q-' + qi;
+    card.innerHTML = '<h2><span>' + (qi + 1) + '.</span> ' + q.title + '</h2><div class="choices" role="group" aria-label="' + q.title + '"></div>';
+    const row = card.querySelector('.choices');
+    q.answers.forEach((a, ai) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<kbd>' + (ai + 1) + '</kbd>' + a.label;
+      b.addEventListener('click', () => { current = qi; choose(qi, ai); });
+      row.appendChild(b);
+    });
+    card.addEventListener('click', () => { current = qi; paint(); });
+    qBox.appendChild(card);
+  });
+
+  function choose(qi, ai) {
+    picks[qi] = picks[qi] === ai ? null : ai;   // clicking again clears it
+    paint();
+  }
+
+  // ---------- Scoring ----------
+  function decide() {
+    const score = {}; const why = {};
+    ORDER.forEach(k => { score[k] = 0; why[k] = []; });
+    picks.forEach((ai, qi) => {
+      if (ai === null) return;
+      const a = QUESTIONS[qi].answers[ai];
+      Object.entries(a.pts).forEach(([k, v]) => { score[k] += v; });
+      Object.entries(a.why).forEach(([k, text]) => { if (!why[k].includes(text)) why[k].push(text); });
+    });
+    let best = ORDER[0];
+    ORDER.forEach(k => { if (score[k] > score[best]) best = k; });
+    return { best, score, why };
+  }
+
+  // ---------- Render ----------
+  function paint() {
+    QUESTIONS.forEach((q, qi) => {
+      const card = document.getElementById('q-' + qi);
+      card.classList.toggle('current', qi === current);
+      card.querySelectorAll('button').forEach((b, ai) => b.setAttribute('aria-pressed', String(picks[qi] === ai)));
+    });
+
+    const answered = picks.filter(p => p !== null).length;
+    const box = document.getElementById('result');
+    if (answered === 0) {
+      box.innerHTML = '<p class="label">Your pick</p><h2>&hellip;</h2><p class="canyon">Answer any question and your pick shows up here.</p>' +
+                      '<div class="meter"><span style="width:0%"></span></div>';
+      return;
+    }
+    const { best, why } = decide();
+    const r = RESORTS[best];
+    const reasons = why[best].slice();
+    if (picks[1] === 1) reasons.push('It allows snowboarders. Alta is skiers-only, so it\'s off the list.');
+    if (reasons.length === 0) reasons.push('It\'s a solid all-around powder day choice.');
+    let html = '<p class="label">Your pick &middot; ' + answered + ' of ' + QUESTIONS.length + ' answered</p>' +
+               '<h2>' + r.name + '</h2><p class="canyon">' + r.canyon + '</p>' +
+               '<div class="meter"><span style="width:' + Math.round(answered / QUESTIONS.length * 100) + '%"></span></div>' +
+               '<ul>' + reasons.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+    if (picks[3] === 1) {
+      html += '<p class="warn">Leaving the resort means avalanche terrain. Read the Utah Avalanche Center forecast first, and carry a beacon, shovel, and probe with a partner.</p>';
+    }
+    box.innerHTML = html;
+  }
+
+  function reset() { picks = QUESTIONS.map(() => null); current = 0; paint(); }
+  document.getElementById('reset').addEventListener('click', reset);
+
+  // ---------- Keyboard ----------
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const q = QUESTIONS[current];
+    if (e.key === 'ArrowDown') { e.preventDefault(); current = Math.min(QUESTIONS.length - 1, current + 1); paint(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); current = Math.max(0, current - 1); paint(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const n = q.answers.length;
+      const now = picks[current] === null ? (e.key === 'ArrowRight' ? -1 : n) : picks[current];
+      picks[current] = (now + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+      paint();
+    }
+    else if (/^[1-5]$/.test(e.key)) {
+      const ai = parseInt(e.key, 10) - 1;
+      if (ai < q.answers.length) { choose(current, ai); if (current < QUESTIONS.length - 1 && picks[current] !== null) { current++; paint(); } }
+    }
+    else if (e.key === 'r' || e.key === 'R') { reset(); }
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
