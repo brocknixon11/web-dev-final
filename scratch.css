@@ -28,14 +28,11 @@
 .photos figcaption { font: 13px/1.3 var(--ui); padding: 4px 2px 0; }
 .viz-wrap { max-width: 100%; overflow-x: auto; border: 2px outset #ccc; background: #fff; padding: 4px; }
 small { font-size: 13px; }
-.sitenav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 0; }
-.sitenav a, .sitebar a, .nav a.leave { color: #000; background: #fff8c4; border: 2px solid #000; text-decoration: none; font: bold 16px var(--ui); }
-.sitenav a:visited, .sitebar a:visited, .nav a.leave:visited { color: #000; }
-.sitenav a:hover, .sitebar a:hover, .nav a.leave:hover { background: #0000ee; color: #fff; }
-.sitenav a { padding: 8px 14px; box-shadow: 2px 2px 0 #000; }
-.sitebar { position: sticky; top: 24px; z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px 12px; background: #fff8c4; border-bottom: 2px solid #000; }
-.sitebar a { padding: 6px 14px; box-shadow: 2px 2px 0 #000; }
-.nav a.leave { padding: 1px 6px; }
+.sitelinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 18px 0 0; padding: 12px; background: #fff; border: 2px solid #000; }
+.sitelinks-top { position: sticky; top: 24px; z-index: 6; margin: 0; border-width: 0 0 2px; }
+.sitelinks a { display: inline-block; color: #0000ee; background: #fff8c4; border: 2px solid #000; padding: 8px 16px; font: bold 18px Geneva, Verdana, sans-serif; text-decoration: underline; }
+.sitelinks a:visited { color: #551a8b; }
+.sitelinks a:hover { background: #0000ee; color: #fff; }
 .outlinks { margin: 0 0 8px; padding-left: 22px; }
 .outlinks li { margin: 4px 0; }
 #reports h3 { font: bold 17px/1.2 var(--serif); margin: 0 0 6px; }
