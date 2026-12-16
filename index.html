@@ -4,257 +4,165 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brock Nixon</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5/dist/litera/bootstrap.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,900&display=swap">
-  <style>
-    :root {
-      --ink: #0c0c0c;
-      --paper: #f3f1ee;
-      --card: #ffffff;
-      --muted: #5f5d5a;
-      --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.05rem; }
-    h1, h2, h3 { font-family: var(--sans); color: inherit; }
-    a { color: inherit; }
-
-    /* nav */
-    .site-nav { background: var(--ink); }
-    .site-nav .navbar-brand { font-weight: 800; font-size: 1.25rem; color: #fff !important; letter-spacing: -0.01em; }
-    .site-nav .navbar-brand .nav-logo { width: 34px; height: 34px; border-radius: 8px; flex: none; }
-    .site-nav .nav-link { color: #cfcfcf !important; font-weight: 500; font-size: 0.98rem; }
-    .site-nav .nav-link.active, .site-nav .nav-link:hover { color: #fff !important; }
-
-    /* pills */
-    .pill { display: inline-block; border-radius: 999px; padding: 0.75rem 1.6rem; font-weight: 700; font-size: 0.98rem; text-decoration: none; border: 1.5px solid var(--ink); transition: transform .15s; }
-    .pill:hover { transform: translateY(-2px); }
-    .pill-dark { background: var(--ink); color: #fff; }
-    .pill-dark:hover { color: #fff; }
-    .pill-light { background: #fff; color: var(--ink); }
-    .pill-white { background: #fff; color: var(--ink); border-color: #fff; }
-
-    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-
-    /* hero */
-    .hero { padding: 6rem 0 5rem; }
-    .hero h1 { font-weight: 900; font-size: clamp(2.8rem, 5.2vw, 4.4rem); line-height: 0.98; letter-spacing: -0.03em; }
-    .hero p.sub { font-size: 1.2rem; color: var(--muted); max-width: 32rem; }
-    .hero-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .hero-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 10px 24px rgba(0,0,0,0.12); transition: transform .2s; }
-    .hero-gallery img:nth-child(even) { transform: translateY(22px); }
-    .hero-gallery img:hover { transform: scale(1.04); }
-    .hero-gallery img:nth-child(even):hover { transform: translateY(22px) scale(1.04); }
-    @media (max-width: 575px) { .hero-gallery { grid-template-columns: repeat(2, 1fr); } .hero-gallery img:nth-child(even) { transform: none; } }
-
-    /* stats */
-    .stats { border-top: 1px solid #dcd9d4; border-bottom: 1px solid #dcd9d4; padding: 2.5rem 0; }
-    .stat { font-weight: 900; font-size: 2.6rem; letter-spacing: -0.02em; line-height: 1; }
-
-    /* cards */
-    .section { padding: 5.5rem 0; }
-    .section h2 { font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.03em; }
-    .section .lead-gray { color: var(--muted); font-size: 1.15rem; max-width: 40rem; margin: 0 auto; }
-    .tile { background: var(--card); border-radius: 26px; padding: 2.2rem; height: 100%; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-    .icon { width: 56px; height: 56px; border-radius: 14px; background: var(--ink); display: flex; align-items: center; justify-content: center; }
-    .icon svg { width: 24px; height: 24px; }
-    .tile h3 { font-weight: 800; font-size: 1.45rem; margin: 1.5rem 0 0.6rem; letter-spacing: -0.01em; }
-    .tile p { color: var(--muted); margin: 0; }
-
-    /* dark band */
-    .dark { background: var(--ink); color: #fff; background-image: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,0.10), transparent 55%); }
-    .dark .eyebrow { color: #9a9a9a; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
-    .chip { border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 0.55rem 1.2rem; font-weight: 500; }
-
-    /* highlights */
-    .highlight { background: var(--card); border-radius: 22px; padding: 1.8rem 2rem; }
-    .highlight + .highlight { margin-top: 1rem; }
-    .highlight h3 { font-weight: 800; font-size: 1.3rem; margin: 0.25rem 0 0.4rem; }
-    .highlight p { color: var(--muted); margin: 0; }
-
-    /* org links */
-    .org { display: flex; flex-direction: column; background: var(--card); border-radius: 22px; padding: 1.8rem; height: 100%; text-decoration: none; color: var(--ink); border: 1.5px solid transparent; transition: border-color .15s, transform .15s; }
-    .org:hover { border-color: var(--ink); transform: translateY(-3px); color: var(--ink); }
-    .org h3 { font-weight: 800; font-size: 1.3rem; margin: 0.3rem 0 0.5rem; }
-    .org p { color: var(--muted); margin: 0 0 1.2rem; }
-    .org .go { margin-top: auto; font-weight: 700; }
-    footer.site-foot { background: var(--ink); color: #cfcfcf; padding: 2.2rem 0; }
-    footer.site-foot a { color: #fff; font-weight: 700; text-decoration: none; }
-    p, li, span, em, a, small, div { font-family: var(--sans) !important; }
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
 <body>
 
-<nav class="navbar navbar-expand site-nav py-3">
+<nav class="navbar navbar-expand navbar-dark bg-primary">
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-      <svg class="nav-logo" viewBox="0 0 200 200" role="img" aria-label="BN monogram logo" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#0a0a0a"/><rect x="10" y="10" width="180" height="180" fill="none" stroke="#f5f5f2" stroke-width="3"/><text x="100" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="68" fill="#f5f5f2" text-anchor="middle" letter-spacing="4">BN</text></svg>
-      Brock Nixon
-    </a>
-    <ul class="navbar-nav ms-auto align-items-center gap-2">
+    <a class="navbar-brand" href="index.html">Brock Nixon</a>
+    <ul class="navbar-nav ms-auto">
       <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-      <li class="nav-item ms-2"><a class="pill pill-white" href="resume.html">Résumé</a></li>
+      <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-6">
-        <p class="eyebrow mb-3">BYU &middot; Farmington, Utah</p>
-        <h1 class="mb-4">Hi, I'm Brock.<br>I like building things.</h1>
-        <p class="sub mb-4">I'm a business student at Brigham Young University. I build companies, teams, and the systems that keep them running, and I spend my free time in the mountains.</p>
-        <div class="d-flex flex-wrap gap-2">
-          <a class="pill pill-dark" href="resume.html">View my résumé</a>
-          <a class="pill pill-light" href="#about">What I do &darr;</a>
-        </div>
+<header class="bg-light border-bottom">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <p class="text-muted mb-1">BYU · Farmington, Utah</p>
+        <h1 class="mb-3">Hi, I'm Brock.</h1>
+        <p class="lead">I'm a business student at Brigham Young University. I build companies, teams, and the systems that keep them running, and I spend my free time in the mountains.</p>
+        <a class="btn btn-primary me-2" href="resume.html">View my résumé</a>
+        <a class="btn btn-outline-secondary" href="#about">What I do</a>
       </div>
       <div class="col-lg-6">
-        <div class="hero-gallery">
-          <img src="images/ski-bootpack.jpg" alt="Skiers bootpacking up a steep snow couloir below granite peaks" loading="lazy">
-          <img src="images/toyota-land-cruiser.jpg" alt="A brown vintage Toyota Land Cruiser loaded with skis on a snowy road" loading="lazy">
-          <img src="images/architecture-mudroom.jpg" alt="A sunlit mudroom with wood-framed glass doors and stone floors" loading="lazy">
-          <img src="images/garage-gym.jpg" alt="A wood-paneled home gym with a squat rack and weights" loading="lazy">
-          <img src="images/ski-tour-sunrise.jpg" alt="Two ski tourers climbing a snow slope at sunrise" loading="lazy">
-          <img src="images/toyota-hiace.jpg" alt="A white Toyota HiAce camper van below a snow-covered volcano" loading="lazy">
-          <img src="images/fly-fishing.jpg" alt="A person fly fishing in a river in front of an evergreen forest" loading="lazy">
-          <img src="images/corduroy-jacket.jpg" alt="A brown corduroy jacket with a plaid flannel lining" loading="lazy">
+        <div class="row g-2">
+          <div class="col-6"><img class="img-fluid rounded" src="images/ski-bootpack.jpg" alt="Skiers bootpacking up a steep snow couloir below granite peaks"></div>
+          <div class="col-6"><img class="img-fluid rounded" src="images/toyota-land-cruiser.jpg" alt="A brown vintage Toyota Land Cruiser loaded with skis on a snowy road"></div>
+          <div class="col-6"><img class="img-fluid rounded" src="images/ski-tour-sunrise.jpg" alt="Two ski tourers climbing a snow slope at sunrise"></div>
+          <div class="col-6"><img class="img-fluid rounded" src="images/fly-fishing.jpg" alt="A person fly fishing in a river in front of an evergreen forest"></div>
         </div>
       </div>
     </div>
   </div>
 </header>
 
-<section class="stats">
-  <div class="container">
-    <div class="row g-4 text-center">
-      <div class="col-6 col-md-3"><div class="stat">2023</div><p class="eyebrow mt-2 mb-0">Founded Haptic</p></div>
-      <div class="col-6 col-md-3"><div class="stat">250</div><p class="eyebrow mt-2 mb-0">Riders captained</p></div>
-      <div class="col-6 col-md-3"><div class="stat">150+</div><p class="eyebrow mt-2 mb-0">Volunteers trained</p></div>
-      <div class="col-6 col-md-3"><div class="stat">3.7</div><p class="eyebrow mt-2 mb-0">GPA at BYU</p></div>
+<section class="border-bottom">
+  <div class="container py-4">
+    <div class="row text-center">
+      <div class="col-6 col-md-3 mb-3 mb-md-0">
+        <h2 class="h3 mb-0">2023</h2>
+        <p class="text-muted mb-0">Founded Haptic</p>
+      </div>
+      <div class="col-6 col-md-3 mb-3 mb-md-0">
+        <h2 class="h3 mb-0">250</h2>
+        <p class="text-muted mb-0">Riders captained</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="h3 mb-0">150+</h2>
+        <p class="text-muted mb-0">Volunteers trained</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h2 class="h3 mb-0">3.7</h2>
+        <p class="text-muted mb-0">GPA at BYU</p>
+      </div>
     </div>
   </div>
 </section>
 
-<main>
+<main class="container py-5">
 
-  <section class="section" id="about">
-    <div class="container">
-      <div class="text-center mb-5">
-        <p class="eyebrow mb-2">What I do</p>
-        <h2 class="mb-3">Build. Lead. Serve.</h2>
-        <p class="lead-gray">Three threads that run through everything I've worked on.</p>
+  <section id="about" class="mb-5">
+    <h2 class="mb-4">What I do</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Build</h3>
+            <p class="card-text">I started Haptic Solutions in 2023 and lead a small team of engineers and marketers. Building it taught me sales, manufacturing, and software from the ground up.</p>
+          </div>
+        </div>
       </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="tile">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-            </div>
-            <h3>Build</h3>
-            <p>I started Haptic Solutions in 2023 and lead a small team of engineers and marketers. Building it taught me sales, manufacturing, and software from the ground up.</p>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Lead</h3>
+            <p class="card-text">As team captain in the Utah High School Mountain Bike League, I helped build a culture of high love and high expectations for 250 riders. Today I direct Y Serve's K-12 tutoring program.</p>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="tile">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg>
-            </div>
-            <h3>Lead</h3>
-            <p>As team captain in the Utah High School Mountain Bike League, I helped build a culture of high love and high expectations for 250 riders. Today I direct Y Serve's K-12 tutoring program.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="tile">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-            </div>
-            <h3>Serve</h3>
-            <p>I spent two years as a volunteer representative in Quito, Ecuador, where I trained more than 150 volunteers. I came home speaking professional-level Spanish.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Serve</h3>
+            <p class="card-text">I spent two years as a volunteer representative in Quito, Ecuador, where I trained more than 150 volunteers. I came home speaking professional-level Spanish.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section dark">
-    <div class="container text-center">
-      <p class="eyebrow mb-2">Off the clock</p>
-      <h2 class="mb-3">Endurance, outdoors,<br>and working with my hands.</h2>
-      <p class="mb-5" style="color:#bdbdbd; max-width: 38rem; margin: 0 auto;">I race mountain bikes, triathlons, and trail marathons, ski with the BYU Freeride Ski Club, and spend weekends in the shop.</p>
-      <div class="chips">
-        <span class="chip">Mountain biking</span>
-        <span class="chip">Ski touring</span>
-        <span class="chip">Triathlon</span>
-        <span class="chip">Trail running</span>
-        <span class="chip">Guitar</span>
-        <span class="chip">Woodworking</span>
-        <span class="chip">Car restoration</span>
-        <span class="chip">Photography</span>
-      </div>
-    </div>
+  <section class="mb-5">
+    <h2 class="mb-3">Hobbies</h2>
+    <p>I race mountain bikes, triathlons, and trail marathons, ski with the BYU Freeride Ski Club, and spend weekends in the shop.</p>
+    <p class="mb-0">
+      <span class="badge text-bg-secondary">Mountain biking</span>
+      <span class="badge text-bg-secondary">Ski touring</span>
+      <span class="badge text-bg-secondary">Triathlon</span>
+      <span class="badge text-bg-secondary">Trail running</span>
+      <span class="badge text-bg-secondary">Guitar</span>
+      <span class="badge text-bg-secondary">Woodworking</span>
+      <span class="badge text-bg-secondary">Car restoration</span>
+      <span class="badge text-bg-secondary">Photography</span>
+    </p>
   </section>
 
-  <section class="section">
-    <div class="container" style="max-width: 900px;">
-      <div class="text-center mb-5">
-        <p class="eyebrow mb-2">Highlights</p>
-        <h2>Recent work.</h2>
+  <section class="mb-5">
+    <h2 class="mb-3">Highlights</h2>
+    <div class="list-group">
+      <div class="list-group-item">
+        <p class="text-muted mb-1">March 2026</p>
+        <h3 class="h5">Case Competition Finalist, Cougar Tech</h3>
+        <p class="mb-0">Led my team's go-to-market analysis for a SaaS company's AI product launch. We built an incremental P&amp;L with sensitivity analysis, and our recommendation held across every downside case.</p>
       </div>
-      <div class="highlight">
-        <p class="eyebrow mb-0">March 2026</p>
-        <h3>Case Competition Finalist, Cougar Tech</h3>
-        <p>Led my team's go-to-market analysis for a SaaS company's AI product launch. We built an incremental P&amp;L with sensitivity analysis, and our recommendation held across every downside case.</p>
+      <div class="list-group-item">
+        <p class="text-muted mb-1">2023 – Present</p>
+        <h3 class="h5">Haptic Solutions</h3>
+        <p class="mb-0">Took an idea from high school to a real product, building the manufacturing process and a software system that lets customers update it remotely.</p>
       </div>
-      <div class="highlight">
-        <p class="eyebrow mb-0">2023 &ndash; Present</p>
-        <h3>Haptic Solutions</h3>
-        <p>Took an idea from high school to a real product, building the manufacturing process and a software system that lets customers update it remotely.</p>
-      </div>
-      <div class="highlight">
-        <p class="eyebrow mb-0">Dec 2025 &ndash; Present</p>
-        <h3>Y Serve Program Director</h3>
-        <p>Built new onboarding systems for incoming tutors and a summer plan to improve K-12 reading and comprehension.</p>
-      </div>
-      <div class="text-center mt-5">
-        <a class="pill pill-dark" href="resume.html">See the full résumé</a>
+      <div class="list-group-item">
+        <p class="text-muted mb-1">Dec 2025 – Present</p>
+        <h3 class="h5">Y Serve Program Director</h3>
+        <p class="mb-0">Built new onboarding systems for incoming tutors and a summer plan to improve K-12 reading and comprehension.</p>
       </div>
     </div>
+    <p class="mt-3 mb-0"><a href="resume.html">See the full résumé</a></p>
   </section>
 
-  <section class="section pt-0" id="find-me">
-    <div class="container">
-      <div class="text-center mb-5">
-        <p class="eyebrow mb-2">Where you'll find me</p>
-        <h2>Organizations I'm part of.</h2>
+  <section id="find-me">
+    <h2 class="mb-3">Organizations</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="text-muted mb-1">Founder</p>
+            <h3 class="h5 card-title">Haptic Solutions</h3>
+            <p class="card-text">The NFC technology company I started in 2023.</p>
+            <a href="https://haptic-solutions.com" target="_blank" rel="noopener">haptic-solutions.com</a>
+          </div>
+        </div>
       </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <a class="org" href="https://haptic-solutions.com" target="_blank" rel="noopener">
-            <p class="eyebrow mb-0">Founder</p>
-            <h3>Haptic Solutions</h3>
-            <p>The NFC technology company I started in 2023.</p>
-            <span class="go">haptic-solutions.com &rarr;</span>
-          </a>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="text-muted mb-1">Head of Finance</p>
+            <h3 class="h5 card-title">Siempre Foundation</h3>
+            <p class="card-text">A nonprofit that helps couples across Latin America get past the cost and paperwork standing between them and legal marriage.</p>
+            <a href="https://siemprefoundation.org/" target="_blank" rel="noopener">siemprefoundation.org</a>
+          </div>
         </div>
-        <div class="col-md-4">
-          <a class="org" href="https://siemprefoundation.org/" target="_blank" rel="noopener">
-            <p class="eyebrow mb-0">Head of Finance</p>
-            <h3>Siempre Foundation</h3>
-            <p>A nonprofit that helps couples across Latin America get past the cost and paperwork standing between them and legal marriage.</p>
-            <span class="go">siemprefoundation.org &rarr;</span>
-          </a>
-        </div>
-        <div class="col-md-4">
-          <a class="org" href="https://oxfordwealthmgt.com/" target="_blank" rel="noopener">
-            <p class="eyebrow mb-0">Financial Analyst</p>
-            <h3>Oxford Wealth Management</h3>
-            <p>A multi-family office and boutique wealth management firm.</p>
-            <span class="go">oxfordwealthmgt.com &rarr;</span>
-          </a>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="text-muted mb-1">Financial Analyst</p>
+            <h3 class="h5 card-title">Oxford Wealth Management</h3>
+            <p class="card-text">A multi-family office and boutique wealth management firm.</p>
+            <a href="https://oxfordwealthmgt.com/" target="_blank" rel="noopener">oxfordwealthmgt.com</a>
+          </div>
         </div>
       </div>
     </div>
@@ -262,10 +170,10 @@
 
 </main>
 
-<footer class="site-foot">
-  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <span class="d-flex align-items-center gap-2"><svg class="foot-logo" viewBox="0 0 200 200" width="26" height="26" style="border-radius:6px" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#0a0a0a"/><rect x="10" y="10" width="180" height="180" fill="none" stroke="#f5f5f2" stroke-width="3"/><text x="100" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="68" fill="#f5f5f2" text-anchor="middle" letter-spacing="4">BN</text></svg> &copy; 2026 Brock Nixon</span>
-    <a href="resume.html">Résumé &rarr;</a>
+<footer class="bg-light border-top">
+  <div class="container py-3 d-flex justify-content-between">
+    <span>&copy; 2026 Brock Nixon</span>
+    <a href="resume.html">Résumé</a>
   </div>
 </footer>
 
